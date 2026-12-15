@@ -454,9 +454,11 @@ h1,h2,h3,.cap,.wm,.btn,.num,.sh,.total,.roomtitle,.big,.sub,summary,.n,.tag,.sin
   <form class="accf" id="accForm" novalidate>
    <label for="accMail" class="sr">Ton adresse e-mail</label>
    <input id="accMail" type="email" required placeholder="ton@email.ch" autocomplete="email">
+   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
    <button class="btn" type="submit">Réserver ma place</button>
   </form>
   <p class="accm" id="accMsg">Un seul message, le jour J. Rien d'autre.</p>
+  <p class="accm" style="font-size:12px;opacity:.7;margin-top:6px">Ton e-mail sert seulement à te prévenir. <a href="/confidentialite.html" style="color:inherit">Confidentialité</a></p>
  </div>
 </div>
 
@@ -599,7 +601,7 @@ const ICON={"y": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV
 
 /* Page secrète (liste d'attente) */
 (function(){
- const WAITLIST_ENDPOINT=''; /* branché au moment de la mise en ligne */
+ const WAITLIST_ENDPOINT='https://script.google.com/macros/s/AKfycbyrAVWslEZ43tJzNhHtNGuSYldO8yU1idVvtV_mWkivIX9j9SgNvHkxsJZNamwCrL4AJQ/exec';
  const o=document.getElementById('acces'),f=document.getElementById('accForm'),m=document.getElementById('accMsg'),inp=document.getElementById('accMail');
  const open=()=>{o.hidden=false;requestAnimationFrame(()=>o.classList.add('on'));document.body.style.overflow='hidden';if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>inp.focus({preventScroll:true}),350);};
  const close=()=>{o.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{o.hidden=true;},450);if(location.hash==='#acces')history.replaceState(null,'',location.pathname+location.search);};
@@ -611,9 +613,12 @@ const ICON={"y": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV
  f.addEventListener('submit',async e=>{e.preventDefault();
   if(!inp.value||!inp.checkValidity()){m.className='accm';m.textContent='Il manque une adresse e-mail valide.';return;}
   if(!WAITLIST_ENDPOINT){m.className='accm';m.textContent='Les inscriptions ouvrent très bientôt. Reviens vite.';return;}
-  try{const r=await fetch(WAITLIST_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:inp.value})});
-   if(!r.ok)throw 0;f.hidden=true;m.className='accm ok';m.textContent='C\'est noté. Tu seras parmi les premiers.';}
-  catch(_){m.className='accm';m.textContent='Petit souci, réessaie dans un instant.';}
+  const btn=f.querySelector('button');btn.disabled=true;m.className='accm';m.textContent='Envoi…';
+  try{const r=await fetch(WAITLIST_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({email:inp.value,source:(new URLSearchParams(location.search).get('utm_source')||'site'),hp:(f.querySelector('[name=website]')||{}).value||''})});
+   const d=await r.json().catch(()=>({ok:r.ok}));btn.disabled=false;
+   if(d&&d.error==='email'){m.className='accm';m.textContent='Il manque une adresse e-mail valide.';return;}
+   if(!d||!d.ok)throw 0;f.hidden=true;m.className='accm ok';m.textContent='C\'est noté. Tu seras parmi les premiers.';}
+  catch(_){btn.disabled=false;m.className='accm';m.textContent='Petit souci, réessaie dans un instant.';}
  });
 })();
 </script>
