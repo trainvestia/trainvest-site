@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page introuvable – TrainVest</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ECEFF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--studio:#ECEFF8;--ink:#0D1421;--blue:#2B5BF5;--muted:#5B6680;--f:"Archivo",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 30%,#fff 0%,var(--studio) 60%);color:var(--ink);font-family:var(--fb);min-height:100vh;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1100px;width:100%;margin:0 auto;padding-block:22px}
+.wm{font-family:var(--f);font-weight:800;letter-spacing:-.035em;font-size:26px;text-decoration:none;color:inherit}
+.wm span{color:var(--blue)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding-block:20px 60px}
+.mtv{width:min(220px,46vw);height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent);animation:hop 3.2s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.mtv{animation:none}}
+.code{font-family:var(--f);font-weight:900;font-size:clamp(64px,14vw,120px);letter-spacing:-.05em;line-height:.9;margin:0;color:var(--blue)}
+h1{font-family:var(--f);font-weight:800;font-size:clamp(26px,5vw,38px);letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0;color:var(--muted);font-size:17px;max-width:40ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--f);font-weight:800;font-size:17px;height:52px;padding:0 26px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;margin-top:8px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="top"><a class="wm" href="/">Train<span>Vest</span></a></div>
+<main>
+ <img class="mtv" src="/mtv.webp" width="520" height="760" alt="Mister TV">
+ <p class="code">404</p>
+ <h1>Cette page n’existe pas.</h1>
+ <p>Même Mister TV ne l’a pas trouvée. Elle a peut-être été déplacée, ou l’adresse contient une faute.</p>
+ <a class="btn" href="/">Retour à l’accueil</a>
+</main>
+</body>
+</html>
