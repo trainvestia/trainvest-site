@@ -56,7 +56,9 @@ watch = [dict(n=clean(w['nom']), m='Bourse suisse' if w.get('marche') == 'SIX' e
               s=[SIG.get(w.get(k), '?') for k in ('tendance', 'catalyseur', 'timing', 'fondamentaux')]) for w in W]
 last = H[-1]
 miss = round(5000 * (1 + h[-1][2] / 100), 2)
-D = dict(start=H[0]['date'], upd=dm(last['date']) + '.' + last['date'][:4], val=val, cash=round(cash, 2), miss=miss,
+# Jour 1 = premier jour de bourse après la remise à zéro (la 1re ligne de l'historique est la base de départ).
+start = H[1]['date'] if len(H) > 1 else H[0]['date']
+D = dict(start=start, upd=dm(last['date']) + '.' + last['date'][:4], val=val, cash=round(cash, 2), miss=miss,
          h=h if len(H) > 1 else [], pos=pos, trades=trades, all=allt, parking=parking, watch=watch, ntrades=len(allt))
 
 s = open(idx, encoding='utf-8').read()
